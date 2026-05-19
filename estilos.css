@@ -1,0 +1,381 @@
+/* ==========================================================================
+   DISEÑO VISUAL: Configuración de Variables de Entorno, Temas y Resets globales
+   ========================================================================== */
+:root {
+  --bg-principal: #0f172a;
+  --bg-tarjetas: #1e293b;
+  --borde-input: #334155;
+  --texto-claro: #f8fafc;
+  --texto-mutado: #94a3b8;
+  --color-primario: #6366f1;
+  --color-primario-hover: #4f46e5;
+  --color-danger: #ef4444;
+  --color-danger-hover: #dc2626;
+  --color-success: #10b981;
+  --fuente-base: 'Poppins', sans-serif;
+  --sombra-bloque: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: var(--fuente-base);
+}
+
+body {
+  background-color: var(--bg-principal);
+  color: var(--texto-claro);
+  padding: 2rem 1rem;
+  display: flex;
+  justify-content: center;
+  line-height: 1.5;
+}
+
+.contenedor {
+  width: 100%;
+  max-width: 900px;
+}
+
+/* ==========================================================================
+   ORGANIZACIÓN DE ESTILOS: Componentes del Encabezado e Interfaz
+   ========================================================================== */
+header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+header h1 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  letter-spacing: -1px;
+}
+
+header h1 span {
+  display: inline-block;
+  animation: pulse 2s infinite;
+}
+
+header p {
+  color: var(--texto-mutado);
+  margin-top: 0.5rem;
+}
+
+/* ==========================================================================
+   USO ADECUADO DE CLASES: Bloques Semánticos Reutilizables y Dashboard
+   ========================================================================== */
+.bloque-interfaz {
+  background-color: var(--bg-tarjetas);
+  border-radius: 16px;
+  padding: 2rem;
+  margin-bottom: 2rem;
+  box-shadow: var(--sombra-bloque);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.contenedor-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.tarjeta-stat {
+  background-color: var(--bg-tarjetas);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  padding: 1.25rem;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  box-shadow: var(--sombra-bloque);
+}
+
+.icono-stat {
+  font-size: 1.8rem;
+  background: rgba(255, 255, 255, 0.05);
+  padding: 0.5rem;
+  border-radius: 8px;
+}
+
+.tarjeta-stat h3 {
+  font-size: 1.4rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.tarjeta-stat p {
+  font-size: 0.8rem;
+  color: var(--texto-mutado);
+}
+
+/* Encabezados de sección internos */
+h2 {
+  font-size: 1.25rem;
+  margin-bottom: 1.5rem;
+  color: var(--texto-claro);
+  border-left: 4px solid var(--color-primario);
+  padding-left: 10px;
+}
+
+/* Elementos estructurales de Formularios */
+.grupo-formulario {
+  margin-bottom: 1.25rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.doble-columna {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+
+label {
+  font-size: 0.85rem;
+  font-weight: 500;
+  margin-bottom: 0.5rem;
+  color: var(--texto-mutado);
+}
+
+input, select {
+  background-color: var(--bg-principal);
+  border: 1px solid var(--borde-input);
+  color: var(--texto-claro);
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  transition: all 0.3s ease;
+  outline: none;
+}
+
+input:focus, select:focus {
+  border-color: var(--color-primario);
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+}
+
+/* Control Dinámico de Errores */
+.error {
+  color: var(--color-danger);
+  font-size: 0.8rem;
+  margin-top: 0.4rem;
+  min-height: 18px;
+  display: block;
+}
+
+/* ==========================================================================
+   USO ADECUADO DE CLASES: Componentes Atómicos de Botones y Utilidades
+   ========================================================================== */
+.botones-formulario {
+  display: flex;
+  gap: 1rem;
+  margin-top: 0.5rem;
+}
+
+button {
+  cursor: pointer;
+  padding: 0.75rem 1.5rem;
+  border-radius: 8px;
+  font-weight: 500;
+  font-size: 0.95rem;
+  border: none;
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+#btnGuardar {
+  background-color: var(--color-primario);
+  color: white;
+  flex: 1;
+}
+
+#btnGuardar:hover {
+  background-color: var(--color-primario-hover);
+}
+
+button.secundario {
+  background-color: #475569;
+  color: var(--texto-claro);
+}
+
+button.secundario:hover {
+  background-color: #334155;
+}
+
+.barra-busqueda-contenedor {
+  display: flex;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.barra-busqueda-contenedor .grupo-buscar {
+  flex: 1;
+}
+
+.btn-buscar-principal {
+  background-color: #3b82f6;
+  color: white;
+  padding: 0.75rem 1.5rem;
+}
+
+.btn-buscar-principal:hover {
+  background-color: #2563eb;
+}
+
+.grupo-filtrar {
+  display: flex;
+  flex-direction: column;
+}
+
+.encabezado-tabla {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+
+.encabezado-tabla h2 {
+  margin-bottom: 0;
+}
+
+.badge-resultados {
+  background-color: var(--borde-input);
+  padding: 0.35rem 0.75rem;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  color: var(--texto-claro);
+}
+
+/* ==========================================================================
+   ORGANIZACIÓN DE ESTILOS: Tablas Estructuradas de Datos
+   ========================================================================== */
+.tabla-contenedor {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.95rem;
+}
+
+th {
+  color: var(--texto-mutado);
+  font-weight: 600;
+  padding: 1rem;
+  border-bottom: 2px solid var(--borde-input);
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  letter-spacing: 0.5px;
+}
+
+td {
+  padding: 1rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  color: #cbd5e1;
+}
+
+tr:hover td {
+  background-color: rgba(255, 255, 255, 0.02);
+  color: white;
+}
+
+.txt-centro {
+  text-align: center;
+}
+
+.tag-categoria {
+  background-color: rgba(99, 102, 241, 0.15);
+  color: #a5b4fc;
+  padding: 0.25rem 0.6rem;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.tag-anio {
+  background-color: #334155;
+  color: #e2e8f0;
+  padding: 0.25rem 0.5rem;
+  border-radius: 6px;
+  font-size: 0.85rem;
+}
+
+.acciones-celda {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: center;
+}
+
+.btn-editar, .btn-eliminar {
+  padding: 0.4rem 0.8rem;
+  font-size: 0.85rem;
+  border-radius: 6px;
+}
+
+.btn-editar {
+  background-color: rgba(16, 185, 129, 0.15);
+  color: var(--color-success);
+}
+
+.btn-editar:hover {
+  background-color: var(--color-success);
+  color: white;
+}
+
+.btn-eliminar {
+  background-color: rgba(239, 68, 68, 0.15);
+  color: #f87171;
+}
+
+.btn-eliminar:hover {
+  background-color: var(--color-danger);
+  color: white;
+}
+
+.sin-datos {
+  text-align: center;
+  color: var(--texto-mutado);
+  padding: 3rem 1rem !important;
+  font-style: italic;
+}
+
+.zona-peligro {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 1rem;
+}
+
+.btn-vaciar {
+  background-color: rgba(239, 68, 68, 0.1);
+  color: #f87171;
+  border: 1px solid rgba(239, 68, 68, 0.2);
+  font-size: 0.85rem;
+}
+
+.btn-vaciar:hover {
+  background-color: var(--color-danger);
+  color: white;
+}
+
+/* ==========================================================================
+   ANIMACIONES Y RESPONSIVE DESIGN
+   ========================================================================== */
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+}
+
+@media (max-width: 768px) {
+  .contenedor-stats {
+    grid-template-columns: 1fr;
+  }
+  .doble-columna {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+}

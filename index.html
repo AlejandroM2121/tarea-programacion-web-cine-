@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CineManager - Sistema de Gestión de Películas</title>
+  <link rel="stylesheet" href="estilos.css" />
+  <!-- Tipografía moderna -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="contenedor">
+    <!-- Organización semántica: Encabezado principal del sitio -->
+    <header>
+      <h1><span>🎬</span> CineManager</h1>
+      <p>Tu catálogo personal de películas y series</p>
+    </header>
+
+    <!-- Organización semántica: Sección informativa / Dashboard de KPIs -->
+    <section class="contenedor-stats" aria-label="Estadísticas del catálogo">
+      <div class="tarjeta-stat">
+        <span class="icono-stat" aria-hidden="true">📊</span>
+        <div>
+          <h3 id="statTotal">0</h3>
+          <p>Total Películas</p>
+        </div>
+      </div>
+      <div class="tarjeta-stat">
+        <span class="icono-stat" aria-hidden="true">⭐</span>
+        <div>
+          <h3 id="statFavorito">-</h3>
+          <p>Género Top</p>
+        </div>
+      </div>
+      <div class="tarjeta-stat">
+        <span class="icono-stat" aria-hidden="true">📅</span>
+        <div>
+          <h3 id="statReciente">-</h3>
+          <p>Más Nueva</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Organización semántica: Bloque principal enfocado al flujo interactivo del CRUD -->
+    <main class="bloque-interfaz">
+      <!-- Formulario interactivo con controles nativos estructurados -->
+      <form id="peliculaForm" novalidate>
+        <input type="hidden" id="peliculaId" />
+        <h2>Formulario de Registro</h2>
+
+        <div class="grupo-formulario">
+          <label for="titulo">Título de la Película</label>
+          <input type="text" id="titulo" placeholder="Ej: El Resplandor" required />
+          <small class="error" id="errorTitulo" aria-live="polite"></small>
+        </div>
+
+        <div class="grupo-formulario">
+          <label for="director">Director</label>
+          <input type="text" id="director" placeholder="Ej: Stanley Kubrick" required />
+          <small class="error" id="errorDirector" aria-live="polite"></small>
+        </div>
+
+        <div class="doble-columna">
+          <div class="grupo-formulario">
+            <label for="anio">Año de Estreno</label>
+            <input type="number" id="anio" placeholder="Ej: 1980" required />
+            <small class="error" id="errorAnio" aria-live="polite"></small>
+          </div>
+
+          <div class="grupo-formulario">
+            <label for="categoria">Categoría / Género</label>
+            <select id="categoria" required>
+              <option value="">Seleccione...</option>
+              <option value="Acción">Acción</option>
+              <option value="Comedia">Comedia</option>
+              <option value="Drama">Drama</option>
+              <option value="Terror">Terror</option>
+              <option value="Ciencia Ficción">Ciencia Ficción</option>
+              <option value="Romance">Romance</option>
+            </select>
+            <small class="error" id="errorCategoria" aria-live="polite"></small>
+          </div>
+        </div>
+
+        <div class="botones-formulario">
+          <button type="submit" id="btnGuardar">💾 Guardar Película</button>
+          <button type="button" id="btnCancelar" class="secundario" style="display: none;">
+            ❌ Cancelar Edición
+          </button>
+        </div>
+      </form>
+    </main>
+
+    <!-- Organización semántica: Sección dedicada a la manipulación, búsquedas y filtros dinámicos -->
+    <section class="filtros bloque-interfaz" aria-labelledby="tituloFiltros">
+      <h2 id="tituloFiltros">Búsqueda Dedicada y Filtros</h2>
+      <div class="barra-busqueda-contenedor">
+        <div class="grupo-buscar">
+          <input type="text" id="buscar" placeholder="🔍 Escribe el título o director a buscar..." aria-label="Texto de búsqueda" />
+        </div>
+        <button type="button" id="btnBuscar" class="btn-buscar-principal">🔍 Buscar Ahora</button>
+      </div>
+      
+      <div class="grupo-filtrar">
+        <label for="filtroCategoria">Filtrar por Género:</label>
+        <select id="filtroCategoria">
+          <option value="Todas">🍿 Todas las categorías</option>
+          <option value="Acción">Acción</option>
+          <option value="Comedia">Comedia</option>
+          <option value="Drama">Drama</option>
+          <option value="Terror">Terror</option>
+          <option value="Ciencia Ficción">Ciencia Ficción</option>
+          <option value="Romance">Romance</option>
+        </select>
+      </div>
+    </section>
+
+    <!-- Organización semántica: Tabla de datos interactiva del listado persistente -->
+    <section class="tabla-contenedor bloque-interfaz" aria-labelledby="tituloCatalogo">
+      <div class="encabezado-tabla">
+        <h2 id="tituloCatalogo">Listado del Catálogo</h2>
+        <span id="contadorResultados" class="badge-resultados">Mostrando: 0</span>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>Título</th>
+            <th>Director</th>
+            <th>Año</th>
+            <th>Categoría</th>
+            <th class="txt-centro">Acciones</th>
+          </tr>
+        </thead>
+        <tbody id="tablaPeliculas">
+          <!-- Inyección dinámica de nodos del DOM controlada mediante JS -->
+        </tbody>
+      </table>
+    </section>
+
+    <!-- Zona de Control Crítica -->
+    <footer class="zona-peligro">
+      <button type="button" id="btnVaciarTodo" class="btn-vaciar">⚠️ Vaciar Catálogo Completo</button>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
